@@ -51,6 +51,7 @@ module ariane_verilog_wrap
   // Timer facilities
   input                       time_irq_i,   // timer interrupt in (async)
   input                       debug_req_i,  // debug request (async)
+  output [1:0]                priv_lvl_o,   // MAW: current privilege (M = 2'b11)
 
 `ifdef PITON_ARIANE
   // L15 (memory side)
@@ -204,6 +205,7 @@ module ariane_verilog_wrap
     .ipi_i       ( ipi        ),
     .time_irq_i  ( time_irq   ),
     .debug_req_i ( debug_req  ),
+    .priv_lvl_o  ( priv_lvl_o ),
 `ifdef PITON_ARIANE
     .l15_req_o   ( l15_req   ),
     .l15_rtrn_i  ( l15_rtrn  )

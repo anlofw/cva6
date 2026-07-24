@@ -28,6 +28,7 @@ module ariane import ariane_pkg::*; #(
   // Timer facilities
   input  logic                         time_irq_i,   // timer interrupt in (async)
   input  logic                         debug_req_i,  // debug request (async)
+  output riscv::priv_lvl_t             priv_lvl_o,   // MAW: current privilege
 `ifdef FIRESIM_TRACE
   // firesim trace port
   output traced_instr_pkg::trace_port_t trace_o,
@@ -62,6 +63,7 @@ module ariane import ariane_pkg::*; #(
     .ipi_i                ( ipi_i                     ),
     .time_irq_i           ( time_irq_i                ),
     .debug_req_i          ( debug_req_i               ),
+    .priv_lvl_o           ( priv_lvl_o                ),
 `ifdef FIRESIME_TRACE
     .trace_o              ( trace_o                   ),
 `endif

@@ -38,6 +38,9 @@ module cva6 import ariane_pkg::*; #(
   // Timer facilities
   input  logic                         time_irq_i,   // timer interrupt in (async)
   input  logic                         debug_req_i,  // debug request (async)
+  // Current privilege level, exposed for the OpenPiton MAW machine-mode gate
+  // bypass (the S3K kernel must never be gated).
+  output riscv::priv_lvl_t             priv_lvl_o,
 `ifdef FIRESIM_TRACE
   // firesim trace port
   output traced_instr_pkg::trace_port_t trace_o,
@@ -65,6 +68,7 @@ module cva6 import ariane_pkg::*; #(
   // Signals connecting more than one module
   // ------------------------------------------
   riscv::priv_lvl_t           priv_lvl;
+  assign priv_lvl_o = priv_lvl; // MAW: expose current privilege level to the tile
   exception_t                 ex_commit; // exception from commit stage
   bp_resolve_t                resolved_branch;
   logic [riscv::VLEN-1:0]     pc_commit;
